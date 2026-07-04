@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1F3A6E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>सहकारी भंडार — मिठाई प्रीबुकिंग</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --kesari:#E8891A;--kesari-d:#C96F0A;--navy:#1F3A6E;--navy-d:#152A52;
+  --cream:#FDF6E9;--cream2:#F7EBD3;--pista:#7A9B57;--gold:#C9A227;
+  --ink:#2C2418;--muted:#8A6E58;--r:14px;--sh:0 4px 18px rgba(31,58,110,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Mukta',sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Yatra One',cursive;font-weight:400}
+button{touch-action:manipulation}
+.lining{height:12px;background:repeating-linear-gradient(45deg,var(--kesari) 0 8px,#fff 8px 16px,var(--pista) 16px 24px)}
+.lining.thin{height:6px}
+
+/* ===== SPLASH ===== */
+#splash{position:fixed;inset:0;z-index:999;background:linear-gradient(160deg,var(--navy),var(--navy-d));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .6s}
+#splash.bye{opacity:0;pointer-events:none}
+#splash .diya{font-size:64px;animation:pulse 1.4s ease-in-out infinite}
+#splash h1{font-size:clamp(2.2rem,8vw,3.6rem);margin-top:14px;letter-spacing:1px;animation:rise .9s ease-out}
+#splash p{opacity:.75;letter-spacing:3px;font-size:.8rem;margin-top:6px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* ===== HEADER ===== */
+header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:var(--sh);padding-top:env(safe-area-inset-top)}
+.hbar{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:9px 14px;flex-wrap:wrap}
+.emblem{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFB454,var(--kesari) 70%);display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:inset 0 -3px 6px rgba(0,0,0,.25);flex-shrink:0}
+.hbar h1{font-size:1.15rem}
+.hbar small{display:block;font-size:.62rem;opacity:.8;letter-spacing:1.5px}
+nav{margin-left:auto;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid transparent;color:#fff;font-family:'Mukta';font-size:.86rem;font-weight:600;padding:7px 11px;border-radius:20px;cursor:pointer}
+nav button:hover,nav button.active{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25)}
+.homebtn{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.3)!important}
+.cartbtn{position:relative}
+.badge{position:absolute;top:-4px;right:-2px;background:var(--kesari);color:#fff;font-size:.66rem;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+main{max-width:1100px;margin:0 auto;padding:26px 14px 110px}
+.view{display:none}.view.on{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec-title{text-align:center;margin-bottom:6px;font-size:1.7rem;color:var(--navy)}
+.sec-sub{text-align:center;color:var(--muted);margin-bottom:24px;font-size:.92rem}
+
+/* ===== LANDING ===== */
+.landing{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 12px}
+.scene{position:relative;width:190px;height:190px;margin-bottom:14px}
+.biglogo{position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFC873,var(--kesari) 72%);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 34px rgba(232,137,26,.35),inset 0 -8px 16px rgba(0,0,0,.18);animation:float 3.2s ease-in-out infinite}
+.biglogo span{font-size:64px}
+.ring{position:absolute;inset:4px;border-radius:50%;border:2.5px dashed var(--navy);opacity:.35;animation:spin 22s linear infinite}
+.orb{position:absolute;font-size:26px;animation:float 2.6s ease-in-out infinite}
+.orb.o1{top:-4px;left:12px;animation-delay:.3s}
+.orb.o2{bottom:2px;right:2px;animation-delay:.9s}
+.orb.o3{top:30px;right:-14px;animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.landing h2{font-size:clamp(1.7rem,5vw,2.6rem);color:var(--navy);margin-bottom:6px}
+.landing p{color:var(--muted);max-width:460px;margin-bottom:30px;font-size:.95rem}
+.twobtn{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.bigbtn{border:none;border-radius:16px;padding:20px 30px;font-family:'Mukta';font-weight:700;font-size:1.1rem;cursor:pointer;min-width:220px;box-shadow:var(--sh);transition:.2s;display:flex;flex-direction:column;align-items:center;gap:5px}
+.bigbtn small{font-weight:500;font-size:.76rem;opacity:.85}
+.bigbtn:hover{transform:translateY(-3px)}
+.bigbtn.mitr{background:var(--navy);color:#fff}
+.bigbtn.self{background:var(--kesari);color:#fff}
+.bigbtn .ic{font-size:32px}
+
+/* ===== FORMS ===== */
+.box{background:#fff;border:1px solid #E7DAC0;border-radius:18px;padding:20px;box-shadow:var(--sh);max-width:560px;margin:0 auto}
+.box.wide{max-width:none}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:.9rem}
+label .req{color:#C0392B}
+input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid #D9C79E;border-radius:10px;font-family:'Mukta';font-size:16px;background:#fff;-webkit-appearance:none;appearance:none}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--kesari);border-color:var(--kesari)}
+input[readonly]{background:var(--cream2);color:var(--muted)}
+textarea{min-height:70px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.btn{border:none;border-radius:24px;padding:11px 22px;font-family:'Mukta';font-weight:700;cursor:pointer;font-size:.92rem;transition:.2s}
+.btn.n{background:var(--navy);color:#fff}.btn.n:hover{background:var(--navy-d)}
+.btn.k{background:var(--kesari);color:#fff}.btn.k:hover{background:var(--kesari-d)}
+.btn.o{background:#fff;border:1.5px solid var(--navy);color:var(--navy)}
+.btn.g{background:var(--pista);color:#fff}
+.btn.full{width:100%;margin-top:18px;padding:13px;font-size:1rem}
+.linkish{background:none;border:none;color:var(--navy);text-decoration:underline;cursor:pointer;font-family:'Mukta';font-size:.84rem}
+.hint{font-size:.75rem;color:var(--muted);margin-top:3px}
+
+/* ===== DASH TILES ===== */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:640px;margin:0 auto 22px}
+.tile{background:#fff;border:1.5px solid #E7DAC0;border-radius:16px;padding:22px;text-align:center;cursor:pointer;box-shadow:var(--sh);transition:.2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--kesari)}
+.tile .ic{font-size:40px}
+.tile b{display:block;color:var(--navy);font-size:1.05rem;margin-top:6px}
+.tile small{color:var(--muted);font-size:.78rem}
+
+/* ===== CATALOG ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--cream);border:1.5px dotted #D3BE8E;border-radius:var(--r);padding:11px;display:flex;flex-direction:column;gap:7px;transition:.2s;cursor:pointer}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sh);border-style:solid;border-color:var(--kesari)}
+.pic{height:105px;border-radius:10px;position:relative;overflow:hidden;background:#fff}
+.pic svg{width:100%;height:100%;display:block}
+.card h3{font-size:1rem;color:var(--navy)}
+.card .desc{font-size:.76rem;color:var(--muted);flex:1}
+.price{font-weight:700;color:var(--kesari-d);font-size:.9rem}
+.card .add{background:var(--navy);color:#fff;border:none;border-radius:22px;padding:8px;font-family:'Mukta';font-weight:600;cursor:pointer;font-size:.85rem}
+.tag{position:absolute;top:7px;left:7px;background:var(--pista);color:#fff;font-size:.6rem;font-weight:700;padding:2px 8px;border-radius:10px;z-index:1}
+
+/* ===== STICKY CART BAR ===== */
+#cartBar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy-d);color:#fff;display:none;align-items:center;gap:10px;padding:11px 14px calc(11px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.2);animation:up .3s}
+#cartBar.on{display:flex}
+#cartBar .info{flex:1;font-size:.88rem}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+
+/* ===== MODAL ===== */
+.overlay{position:fixed;inset:0;background:rgba(21,42,82,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:14px}
+.overlay.on{display:flex}
+.modal{background:#fff;border-radius:18px;max-width:470px;width:100%;max-height:92vh;overflow:auto;position:relative;-webkit-overflow-scrolling:touch}
+.modal .mpic{height:150px;background:var(--cream2)}
+.modal .mpic svg{width:100%;height:100%}
+.modal .body{padding:18px}
+.modal h3{color:var(--navy);font-size:1.35rem}
+.close{position:absolute;top:10px;right:12px;background:rgba(255,255,255,.94);border:none;width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;font-weight:700;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.wts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.wt{border:1.5px solid #D9C79E;background:var(--cream);border-radius:20px;padding:8px 13px;font-family:'Mukta';font-weight:600;cursor:pointer;font-size:.86rem}
+.wt.sel{background:var(--kesari);border-color:var(--kesari);color:#fff}
+.qty{display:flex;align-items:center;gap:14px;margin:8px 0 14px}
+.qty button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-size:19px;font-weight:700;cursor:pointer}
+.mtotal{font-size:1.2rem;font-weight:700;color:var(--navy)}
+.popcard{text-align:center;padding:28px 22px}
+.popcard .big{font-size:56px;margin-bottom:8px}
+.popcard h3{color:var(--navy);margin-bottom:8px;font-size:1.35rem}
+.popcard p{color:var(--muted);font-size:.9rem}
+
+/* ===== PAYMENT ===== */
+.paytabs{display:flex;gap:8px;margin:12px 0}
+.paytab{flex:1;border:1.5px solid #D9C79E;background:var(--cream);border-radius:10px;padding:10px;font-family:'Mukta';font-weight:600;cursor:pointer;font-size:.86rem;text-align:center}
+.paytab.sel{border-color:var(--navy);background:#EEF2FA;color:var(--navy)}
+.spinner{width:38px;height:38px;border:4px solid var(--cream2);border-top-color:var(--kesari);border-radius:50%;margin:14px auto;animation:spin .8s linear infinite}
+
+/* ===== CART/CHECKOUT ===== */
+.citem{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed #E0D0AC}
+.citem .cpic{width:54px;height:44px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#fff;border:1px solid #EEE2C6}
+.citem .cpic svg{width:100%;height:100%}
+.citem .info{flex:1;font-size:.9rem}.citem .info b{color:var(--navy)}
+.citem .rm{background:none;border:none;color:#B3402F;cursor:pointer;font-size:1.05rem}
+.totline{display:flex;justify-content:space-between;font-size:1.08rem;font-weight:700;padding-top:12px;color:var(--navy)}
+.subline{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);padding-top:6px}
+.stores{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-top:8px}
+.store{border:1.5px solid #D9C79E;border-radius:10px;padding:9px 11px;cursor:pointer;background:var(--cream);font-size:.82rem}
+.store b{display:block;color:var(--navy)}
+.store.sel{border-color:var(--kesari);background:#FFF3E0;box-shadow:0 0 0 2px rgba(232,137,26,.3)}
+.dmode{display:flex;gap:10px;margin-top:6px}
+.dopt{flex:1;border:1.5px solid #D9C79E;border-radius:12px;padding:12px;cursor:pointer;background:var(--cream);text-align:center;font-weight:600;font-size:.9rem}
+.dopt.sel{border-color:var(--navy);background:#EEF2FA;color:var(--navy)}
+
+/* ===== BOOKINGS ===== */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:11px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid #E7DAC0;border-radius:var(--r);padding:13px;text-align:center;box-shadow:var(--sh)}
+.stat b{font-size:1.5rem;font-family:'Yatra One';display:block;color:var(--navy)}
+.stat span{font-size:.74rem;color:var(--muted)}
+.booking{border:1px solid #E7DAC0;border-radius:var(--r);margin-bottom:13px;overflow:hidden;background:#fff}
+.bhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--cream2);flex-wrap:wrap}
+.bid{font-weight:700;color:var(--navy);font-size:.92rem}
+.status{font-size:.72rem;font-weight:700;padding:4px 12px;border-radius:14px;color:#fff}
+.s0{background:var(--kesari)}.s1{background:#B58900}.s2{background:var(--pista)}.s3{background:var(--navy)}
+.bbody{padding:12px 14px;font-size:.88rem}
+.bact{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.empty{text-align:center;padding:44px 18px;color:var(--muted)}
+.empty .big{font-size:50px;margin-bottom:8px}
+
+/* ===== DOC ===== */
+.doc{background:#fff;border:1px solid #E7DAC0;border-radius:var(--r);padding:24px;max-width:640px;margin:0 auto}
+.doc-h{display:flex;justify-content:space-between;border-bottom:3px double var(--navy);padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.doc-h h3{color:var(--navy);font-size:1.3rem}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #EEE2C6;font-size:.86rem}
+th{background:var(--cream2);color:var(--navy)}
+td.r,th.r{text-align:right}
+.doc-tot{text-align:right;font-size:1.05rem;font-weight:700;color:var(--navy)}
+.stamp{display:inline-block;border:2.5px solid var(--pista);color:var(--pista);font-weight:700;padding:4px 14px;border-radius:8px;transform:rotate(-4deg);font-size:.82rem}
+
+#toasts{position:fixed;bottom:74px;right:14px;z-index:200;display:flex;flex-direction:column;gap:9px;max-width:320px}
+.toast{background:#fff;border-left:5px solid var(--pista);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:11px 13px;font-size:.82rem;animation:sl .3s}
+.toast.sms{border-left-color:var(--kesari)}
+.toast b{color:var(--navy)}
+@keyframes sl{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+footer{background:var(--navy-d);color:#fff;text-align:center;padding:22px 14px calc(22px + env(safe-area-inset-bottom));font-size:.82rem}
+footer b{font-family:'Yatra One';font-weight:400;font-size:.98rem}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{header,footer,nav,.bact,#toasts,#cartBar,.no-print,.lining{display:none!important}body{background:#fff}.doc{border:none}}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash"><div class="diya">🪔</div><h1>सहकारी भंडार</h1><p>SAHAKARI BHANDAR</p></div>
+
+<div class="lining"></div>
+<header>
+  <div class="hbar">
+    <div class="emblem">🤝</div>
+    <div><h1>सहकारी भंडार</h1><small>SAHAKARI BHANDAR · PREBOOKING</small></div>
+    <nav>
+      <button class="homebtn" onclick="goHome()">🏠 होम</button>
+      <span id="mainNav" class="hide" style="display:contents">
+        <button id="nav-shop" onclick="go('shop')">मिठाइयाँ</button>
+        <button id="nav-dash" onclick="go('dash')">डैशबोर्ड</button>
+        <button id="nav-cart" class="cartbtn" onclick="go('cart')">🧺 <span class="badge" id="cartBadge">0</span></button>
+        <button onclick="logout()">↩︎</button>
+      </span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- LANDING -->
+<section class="view on" id="view-landing">
+  <div class="landing">
+    <div class="scene">
+      <div class="ring"></div>
+      <div class="biglogo"><span>🤝</span></div>
+      <div class="orb o1">🍬</div><div class="orb o2">🪔</div><div class="orb o3">🌸</div>
+    </div>
+    <h2>सहकारी भंडार में आपका स्वागत है</h2>
+    <p>शुद्ध मिठाई की प्रीबुकिंग — "बिना संस्कार नहीं सहकार, बिना सहकार नहीं उद्धार"</p>
+    <div class="twobtn">
+      <button class="bigbtn mitr" onclick="go('mitrEntry')"><span class="ic">🤝</span>सहकार मित्र बनें<small>दूसरों के लिए मिठाई बुक करें</small></button>
+      <button class="bigbtn self" onclick="go('otp')"><span class="ic">🍬</span>स्वयं बुक करें<small>मोबाइल + OTP से सीधे बुकिंग</small></button>
+    </div>
+  </div>
+</section>
+
+<!-- MITR ENTRY -->
+<section class="view" id="view-mitrEntry">
+  <h2 class="sec-title">सहकार मित्र</h2>
+  <p class="sec-sub">नए मित्र रजिस्टर करें, पुराने मित्र लॉगिन करें</p>
+  <div class="box" style="text-align:center">
+    <button class="btn n full" onclick="go('mitrReg')">📝 नया रजिस्ट्रेशन — सहकार मित्र बनें</button>
+    <button class="btn o full" onclick="go('mitrLogin')">🔑 पहले से मित्र हैं? लॉगिन करें</button>
+  </div>
+</section>
+
+<!-- MITR REG -->
+<section class="view" id="view-mitrReg">
+  <h2 class="sec-title">सहकार मित्र बनें</h2>
+  <p class="sec-sub">फ़ॉर्म भरें — पासवर्ड आपके मोबाइल पर SMS से आएगा</p>
+  <div class="box">
+    <label>मोबाइल नंबर <span class="req">*</span></label>
+    <input id="rMob" maxlength="10" inputmode="numeric" placeholder="10 अंकों का नंबर (unique)">
+    <label>पूरा नाम <span class="req">*</span></label>
+    <input id="rName" placeholder="जैसे: रमेश शर्मा">
+    <label>पिन कोड <span class="req">*</span></label>
+    <input id="rPin" maxlength="6" inputmode="numeric" placeholder="6 अंक" oninput="pinLookup()">
+    <div class="row2">
+      <div><label>ज़िला (पिनकोड से)</label><input id="rDist" readonly placeholder="अपने-आप भरेगा"></div>
+      <div><label>राज्य (पिनकोड से)</label><input id="rState" readonly placeholder="अपने-आप भरेगा"></div>
+    </div>
+    <label>पता (वैकल्पिक)</label><input id="rAddr" placeholder="मकान/गली/क्षेत्र">
+    <label>प्रांत (वैकल्पिक)</label><input id="rPrant" placeholder="संगठनात्मक प्रांत">
+    <label>ईमेल <span class="req">*</span></label><input id="rEmail" type="email" placeholder="aap@email.com">
+    <button class="btn n full" onclick="registerMitr()">सबमिट करें</button>
+  </div>
+</section>
+
+<!-- MITR LOGIN -->
+<section class="view" id="view-mitrLogin">
+  <h2 class="sec-title">मित्र लॉगिन</h2>
+  <div class="box" style="margin-top:20px">
+    <label>मोबाइल नंबर</label><input id="lMob" maxlength="10" inputmode="numeric">
+    <label>पासवर्ड</label><input id="lPass" type="password" placeholder="SMS में मिला पासवर्ड">
+    <button class="btn n full" onclick="loginMitr()">लॉगिन</button>
+    <div style="text-align:center;margin-top:12px">
+      <button class="linkish" onclick="forgotPass()">पासवर्ड भूल गए? दोबारा SMS भेजें</button>
+    </div>
+  </div>
+</section>
+
+<!-- OTP -->
+<section class="view" id="view-otp">
+  <h2 class="sec-title">स्वयं बुक करें</h2>
+  <p class="sec-sub">मोबाइल नंबर डालें — OTP से लॉगिन</p>
+  <div class="box">
+    <label>मोबाइल नंबर</label>
+    <input id="oMob" maxlength="10" inputmode="numeric" placeholder="10 अंकों का नंबर">
+    <button class="btn k full" id="sendOtpBtn" onclick="sendOTP()">OTP भेजें</button>
+    <div id="otpStep" class="hide">
+      <label>OTP डालें</label>
+      <input id="oCode" maxlength="4" inputmode="numeric" placeholder="4 अंकों का OTP">
+      <button class="btn n full" onclick="verifyOTP()">OTP सत्यापित करें</button>
+    </div>
+  </div>
+</section>
+
+<!-- MITR DASHBOARD (post-login hub) -->
+<section class="view" id="view-dash">
+  <h2 class="sec-title" id="dashTitle">डैशबोर्ड</h2>
+  <p class="sec-sub" id="dashSub"></p>
+  <div class="tiles" id="dashTiles"></div>
+  <div class="stats" id="dashStats"></div>
+  <div style="text-align:right;margin-bottom:10px" id="passToggle"></div>
+  <div id="passBox" class="box hide" style="margin-bottom:16px;max-width:none">
+    <h3 style="color:var(--navy);font-size:1rem">🔒 पासवर्ड बदलें</h3>
+    <div class="row2">
+      <div><label>नया पासवर्ड</label><input id="np1" type="password"></div>
+      <div><label>दोबारा लिखें</label><input id="np2" type="password"></div>
+    </div>
+    <button class="btn n" style="margin-top:12px" onclick="changePass()">अपडेट करें</button>
+  </div>
+  <div id="historyList"></div>
+</section>
+
+<!-- SHOP -->
+<section class="view" id="view-shop">
+  <h2 class="sec-title">हमारी मिठाइयाँ</h2>
+  <p class="sec-sub">250 ग्राम से 5 किलो तक — कार्ड पर टैप करें</p>
+  <div class="box wide"><div class="grid" id="grid"></div></div>
+</section>
+
+<!-- CART -->
+<section class="view" id="view-cart">
+  <h2 class="sec-title">आपकी टोकरी</h2>
+  <div class="box wide" id="cartBox" style="margin-top:18px"></div>
+</section>
+
+<!-- CHECKOUT -->
+<section class="view" id="view-checkout">
+  <h2 class="sec-title">प्रीबुकिंग विवरण</h2>
+  <div class="box wide" style="margin-top:18px">
+    <div id="benef" class="hide">
+      <h3 style="color:var(--navy);font-size:1.05rem">🎁 यह बुकिंग किसके लिए है? <span class="req">*</span></h3>
+      <p class="hint">सहकार मित्र दूसरों के लिए बुक करते हैं — लाभार्थी का विवरण अनिवार्य है</p>
+      <div class="row2">
+        <div><label>लाभार्थी का नाम <span class="req">*</span></label><input id="bName"></div>
+        <div><label>लाभार्थी का मोबाइल <span class="req">*</span></label><input id="bMob" maxlength="10" inputmode="numeric"></div>
+      </div>
+      <hr style="border:none;border-top:1px dashed #D9C79E;margin:16px 0">
+    </div>
+    <label>डिलीवरी का तरीका <span class="req">*</span></label>
+    <div class="dmode">
+      <div class="dopt sel" id="dm0" onclick="setDM(0)">🏬 स्टोर पिकअप<br><small style="font-weight:400">निःशुल्क</small></div>
+      <div class="dopt" id="dm1" onclick="setDM(1)">🏠 होम डिलीवरी<br><small style="font-weight:400">₹49 शुल्क</small></div>
+    </div>
+    <div id="storeSec">
+      <label>पिकअप स्टोर चुनें <span class="req">*</span></label>
+      <div class="stores" id="pickStores"></div>
+    </div>
+    <div id="addrSec" class="hide">
+      <label>डिलीवरी पता <span class="req">*</span></label>
+      <textarea id="dAddr" placeholder="मकान नं., गली, क्षेत्र, शहर, पिनकोड"></textarea>
+      <label>नज़दीकी स्टोर (जहाँ से डिलीवरी होगी) <span class="req">*</span></label>
+      <div class="stores" id="pickStores2"></div>
+    </div>
+    <label id="dateLbl">पिकअप की तारीख़</label><input id="fDate" type="date">
+    <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div class="totline" style="padding:0">कुल: <span id="ckTotal" style="margin-left:6px"></span></div>
+      <button class="btn g" style="font-size:1rem;padding:12px 26px" onclick="openPay()">💳 भुगतान करें और प्रीबुक करें</button>
+    </div>
+    <p class="hint" style="text-align:right;margin-top:6px">बिना भुगतान प्रीबुकिंग नहीं होगी</p>
+  </div>
+</section>
+
+<!-- DOC -->
+<section class="view" id="view-doc">
+  <div class="doc" id="docBox"></div>
+  <div style="text-align:center;margin-top:16px" class="no-print">
+    <button class="btn n" onclick="window.print()">⬇️ डाउनलोड / प्रिंट (PDF)</button>
+    <button class="btn o" onclick="go('dash')">← वापस</button>
+  </div>
+</section>
+</main>
+
+<!-- STICKY CART BAR -->
+<div id="cartBar">
+  <div class="info">🧺 <b id="cbCount"></b> पैकेट · <b id="cbAmt"></b></div>
+  <button class="btn k" onclick="go('cart')">टोकरी देखें</button>
+  <button class="btn o" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.5)" onclick="hideBar()">जारी रखें</button>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="overlay" id="pmOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close" onclick="closeModal()" aria-label="बंद करें">✕</button>
+    <div class="mpic" id="mPic"></div>
+    <div class="body">
+      <h3 id="mName"></h3>
+      <p id="mDesc" style="color:var(--muted);font-size:.88rem;margin:6px 0 4px"></p>
+      <p class="price" id="mRate"></p>
+      <label style="margin-top:12px">मात्रा चुनें</label>
+      <div class="wts" id="mWts"></div>
+      <label>कितने पैकेट?</label>
+      <div class="qty"><button onclick="chQty(-1)">−</button><b id="mQty" style="font-size:1.1rem">1</b><button onclick="chQty(1)">+</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="mtotal" id="mTotal"></div>
+        <button class="btn k" onclick="addToCart()">🧺 टोकरी में डालें</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="overlay" id="payOverlay">
+  <div class="modal">
+    <button class="close" onclick="closePay()" aria-label="बंद करें">✕</button>
+    <div class="body" id="payBody"></div>
+  </div>
+</div>
+
+<!-- STORE CHANGE MODAL -->
+<div class="overlay" id="scOverlay" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="modal"><button class="close" onclick="document.getElementById('scOverlay').classList.remove('on')">✕</button>
+    <div class="body">
+      <h3 style="color:var(--navy)">स्टोर बदलें</h3>
+      <p class="hint">जब तक मिठाई तैयार नहीं हुई, पिकअप स्टोर बदला जा सकता है</p>
+      <div class="stores" id="scStores" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS POPUP -->
+<div class="overlay" id="popOverlay" onclick="if(event.target===this)closePop()">
+  <div class="modal"><button class="close" onclick="closePop()">✕</button>
+    <div class="popcard" id="popContent"></div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<div class="lining thin"></div>
+<footer><b>सहकारी भंडार</b> · मिठाई प्रीबुकिंग पोर्टल<br><span style="opacity:.7">डेमो — SMS/Email/OTP/भुगतान सिम्युलेटेड हैं</span></footer>
+
+<script>
+/* ============ UTIL: XSS-safe escaping (security) ============ */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ============ SWEET IMAGES (inline SVG — offline, Safari-safe) ============ */
+function svgFor(id){
+ const W='<svg viewBox="0 0 120 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">';
+ const E='</svg>';
+ const plate='<ellipse cx="60" cy="74" rx="46" ry="9" fill="#E7D8B8"/><ellipse cx="60" cy="72" rx="46" ry="9" fill="#F4EAD2"/>';
+ switch(id){
+  case 'kaju':return W+'<rect width="120" height="90" fill="#FDF3DC"/>'+plate+
+   '<g transform="translate(60 52)"><polygon points="0,-16 20,0 0,16 -20,0" fill="#EAD9A8" stroke="#D8C289" stroke-width="1.5"/><polygon points="0,-16 20,0 0,0" fill="#F3E7C2"/><polygon points="0,-14 17,0 0,3 -17,0" fill="#F8F8F8" opacity=".55"/></g>'+
+   '<g transform="translate(30 60)"><polygon points="0,-13 16,0 0,13 -16,0" fill="#EAD9A8" stroke="#D8C289" stroke-width="1.5"/><polygon points="0,-11 13,0 0,2 -13,0" fill="#F8F8F8" opacity=".5"/></g>'+
+   '<g transform="translate(90 60)"><polygon points="0,-13 16,0 0,13 -16,0" fill="#EAD9A8" stroke="#D8C289" stroke-width="1.5"/><polygon points="0,-11 13,0 0,2 -13,0" fill="#F8F8F8" opacity=".5"/></g>'+E;
+  case 'churma':return W+'<rect width="120" height="90" fill="#FBEED6"/>'+
+   '<path d="M25 74 Q25 82 40 82 L80 82 Q95 82 95 74 L92 62 L28 62 Z" fill="#B9791F"/><path d="M25 74 Q25 82 40 82 L80 82 Q95 82 95 74 L94 68 L26 68 Z" fill="#9A5F12"/>'+
+   '<path d="M32 62 Q40 30 60 30 Q80 30 88 62 Z" fill="#D89A3C"/><path d="M38 58 Q45 36 60 36 Q75 36 82 58 Z" fill="#E7B45E"/>'+
+   '<circle cx="52" cy="44" r="2.4" fill="#8A5A10"/><circle cx="66" cy="40" r="2.4" fill="#8A5A10"/><circle cx="60" cy="52" r="2.4" fill="#8A5A10"/><circle cx="72" cy="50" r="2" fill="#8A5A10"/><circle cx="47" cy="53" r="2" fill="#8A5A10"/>'+
+   '<path d="M55 26 Q60 20 65 26" stroke="#7A9B57" stroke-width="3" fill="none" stroke-linecap="round"/>'+E;
+  case 'gulab':return W+'<rect width="120" height="90" fill="#FFF2DE"/>'+
+   '<ellipse cx="60" cy="66" rx="44" ry="16" fill="#E8A83B"/><ellipse cx="60" cy="62" rx="44" ry="15" fill="#F5C864"/>'+
+   '<circle cx="44" cy="50" r="15" fill="#6B3418"/><circle cx="40" cy="45" r="5" fill="#8A4E2B" opacity=".9"/>'+
+   '<circle cx="76" cy="52" r="15" fill="#5E2C13"/><circle cx="72" cy="47" r="5" fill="#7E4525" opacity=".9"/>'+
+   '<circle cx="60" cy="40" r="13" fill="#74391B"/><circle cx="56" cy="35" r="4.5" fill="#96522F" opacity=".9"/>'+
+   '<circle cx="49" cy="34" r="1.6" fill="#DAF2D0"/><circle cx="66" cy="30" r="1.6" fill="#DAF2D0"/>'+E;
+  case 'barfi':return W+'<rect width="120" height="90" fill="#FDF3DC"/>'+plate+
+   '<g transform="translate(36 50) rotate(-6)"><rect x="-16" y="-12" width="32" height="24" rx="3" fill="#FBF6E8" stroke="#E4D6B4" stroke-width="1.5"/><rect x="-16" y="-12" width="32" height="8" rx="3" fill="#FFFDF6"/><circle cx="-6" cy="2" r="1.8" fill="#7A9B57"/><circle cx="4" cy="-2" r="1.8" fill="#7A9B57"/><circle cx="9" cy="5" r="1.5" fill="#7A9B57"/></g>'+
+   '<g transform="translate(78 54) rotate(5)"><rect x="-16" y="-12" width="32" height="24" rx="3" fill="#FBF6E8" stroke="#E4D6B4" stroke-width="1.5"/><rect x="-16" y="-12" width="32" height="8" rx="3" fill="#FFFDF6"/><circle cx="-5" cy="1" r="1.8" fill="#7A9B57"/><circle cx="6" cy="4" r="1.8" fill="#7A9B57"/></g>'+
+   '<g transform="translate(58 34)"><rect x="-15" y="-11" width="30" height="22" rx="3" fill="#F6EDD6" stroke="#E4D6B4" stroke-width="1.5"/><circle cx="-4" cy="0" r="1.8" fill="#7A9B57"/><circle cx="6" cy="-3" r="1.6" fill="#7A9B57"/></g>'+E;
+  case 'pede':return W+'<rect width="120" height="90" fill="#FBEED6"/>'+plate+
+   '<g transform="translate(38 52)"><circle r="16" fill="#E7B93F"/><circle r="16" fill="none" stroke="#CE9C22" stroke-width="2" stroke-dasharray="3 4"/><circle r="5" fill="#CE9C22"/><circle cx="-1" cy="-2" r="1.5" fill="#B3402F"/></g>'+
+   '<g transform="translate(82 52)"><circle r="16" fill="#EEC452"/><circle r="16" fill="none" stroke="#CE9C22" stroke-width="2" stroke-dasharray="3 4"/><circle r="5" fill="#CE9C22"/><circle cx="1" cy="-1" r="1.5" fill="#B3402F"/></g>'+
+   '<g transform="translate(60 34)"><circle r="14" fill="#F2CD62"/><circle r="14" fill="none" stroke="#CE9C22" stroke-width="2" stroke-dasharray="3 4"/><circle r="4.4" fill="#CE9C22"/></g>'+E;
+  case 'rasgulla':return W+'<rect width="120" height="90" fill="#F3F7FA"/>'+
+   '<path d="M18 52 Q18 78 60 78 Q102 78 102 52 L98 48 L22 48 Z" fill="#CFE0EE"/><path d="M22 48 L98 48 Q96 60 60 60 Q24 60 22 48Z" fill="#E9F1F8"/>'+
+   '<circle cx="42" cy="44" r="14" fill="#FFFDF6" stroke="#EDE4CE" stroke-width="1.5"/><circle cx="37" cy="39" r="4" fill="#FFFFFF"/>'+
+   '<circle cx="74" cy="46" r="14" fill="#FFFDF6" stroke="#EDE4CE" stroke-width="1.5"/><circle cx="69" cy="41" r="4" fill="#FFFFFF"/>'+
+   '<circle cx="58" cy="34" r="12" fill="#FFFEFA" stroke="#EDE4CE" stroke-width="1.5"/>'+E;
+  case 'sonpapdi':return W+'<rect width="120" height="90" fill="#FDF3DC"/>'+plate+
+   '<g transform="translate(60 48)"><rect x="-24" y="-6" width="48" height="26" rx="3" fill="#EFD98F"/><rect x="-24" y="-16" width="48" height="14" rx="3" fill="#F6E7AE"/>'+
+   '<line x1="-20" y1="-8" x2="20" y2="-8" stroke="#E0C368" stroke-width="1.4"/><line x1="-20" y1="-2" x2="20" y2="-2" stroke="#E0C368" stroke-width="1.4"/><line x1="-20" y1="4" x2="20" y2="4" stroke="#E0C368" stroke-width="1.4"/><line x1="-20" y1="10" x2="20" y2="10" stroke="#E0C368" stroke-width="1.4"/>'+
+   '<circle cx="-8" cy="-13" r="1.8" fill="#7A9B57"/><circle cx="6" cy="-12" r="1.8" fill="#7A9B57"/></g>'+E;
+  case 'laddu':return W+'<rect width="120" height="90" fill="#FBEED6"/>'+plate+
+   '<g transform="translate(40 50)"><circle r="17" fill="#EF8F1F"/><circle cx="-5" cy="-5" r="2.4" fill="#D96F07"/><circle cx="6" cy="-2" r="2.4" fill="#D96F07"/><circle cx="0" cy="7" r="2.4" fill="#D96F07"/><circle cx="8" cy="8" r="2" fill="#D96F07"/><circle cx="-9" cy="5" r="2" fill="#D96F07"/><circle cx="-4" cy="-10" r="1.6" fill="#FCC97F"/></g>'+
+   '<g transform="translate(80 52)"><circle r="15" fill="#F49B2B"/><circle cx="-4" cy="-4" r="2.2" fill="#DB7708"/><circle cx="6" cy="0" r="2.2" fill="#DB7708"/><circle cx="-1" cy="7" r="2.2" fill="#DB7708"/><circle cx="-3" cy="-9" r="1.5" fill="#FCC97F"/></g>'+
+   '<g transform="translate(61 32)"><circle r="12" fill="#F7A83E"/><circle cx="-3" cy="-3" r="2" fill="#DB7708"/><circle cx="5" cy="2" r="2" fill="#DB7708"/></g>'+E;
+  case 'nmix':return W+'<rect width="120" height="90" fill="#FFF6E4"/>'+
+   '<path d="M20 50 Q20 80 60 80 Q100 80 100 50 L96 46 L24 46 Z" fill="#C98A3B"/><path d="M24 46 L96 46 Q94 58 60 58 Q26 58 24 46Z" fill="#E7B45E"/>'+
+   '<path d="M34 42 Q40 32 48 40" stroke="#E8A83B" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M56 36 Q64 28 70 38" stroke="#E8A83B" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M74 42 Q82 34 88 42" stroke="#DD9A2C" stroke-width="3.5" fill="none" stroke-linecap="round"/>'+
+   '<ellipse cx="44" cy="44" rx="5" ry="3.6" fill="#B9791F"/><ellipse cx="72" cy="45" rx="5" ry="3.6" fill="#B9791F"/>'+
+   '<circle cx="54" cy="44" r="2.6" fill="#F2C14E"/><circle cx="62" cy="42" r="2.6" fill="#F2C14E"/><circle cx="80" cy="40" r="2.4" fill="#7A9B57"/><circle cx="38" cy="38" r="2.4" fill="#7A9B57"/>'+E;
+  default:/* nnorm */return W+'<rect width="120" height="90" fill="#FFF6E4"/>'+plate+
+   '<g stroke="#E9B93F" stroke-width="3" fill="none" stroke-linecap="round">'+
+   '<path d="M30 58 Q40 40 52 56"/><path d="M42 60 Q54 38 66 58"/><path d="M56 60 Q68 42 80 58"/><path d="M36 50 Q48 34 58 48"/><path d="M62 50 Q74 36 86 52"/></g>'+
+   '<g stroke="#D9A625" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M46 52 Q56 40 64 52"/><path d="M60 46 Q70 38 78 46"/></g>'+E;
+ }
+}
+
+/* ============ DATA ============ */
+const SWEETS=[
+ {id:'kaju',name:'काजू कतली',en:'Kaju Katli',rate:950,tag:'बेस्टसेलर',desc:'शुद्ध काजू और चांदी के वर्क से सजी शाही मिठाई।'},
+ {id:'churma',name:'चूरमा',en:'Churma',rate:420,tag:'राजस्थानी',desc:'देसी घी, गेहूँ और गुड़ से बना पारंपरिक चूरमा।'},
+ {id:'gulab',name:'गुलाब जामुन',en:'Gulab Jamun',rate:380,tag:'',desc:'खोये के नरम जामुन, केसरिया चाशनी में।'},
+ {id:'barfi',name:'बर्फ़ी',en:'Barfi',rate:520,tag:'',desc:'मलाईदार बर्फ़ी, पिस्ते की परत के साथ।'},
+ {id:'pede',name:'पेड़े',en:'Pede',rate:480,tag:'',desc:'भुने खोये-केसर के पेड़े — पूजा-प्रसाद की पहली पसंद।'},
+ {id:'rasgulla',name:'रसगुल्ला',en:'Rasgulla',rate:360,tag:'',desc:'छैने के स्पंजी रसगुल्ले, हल्की चाशनी में।'},
+ {id:'sonpapdi',name:'सोनपापड़ी',en:'Sonpapdi',rate:340,tag:'',desc:'परतदार, कुरकुरी — बेसन और देसी घी की।'},
+ {id:'laddu',name:'मोतीचूर लड्डू',en:'Motichoor Laddu',rate:440,tag:'शुभ',desc:'बारीक बूंदी के केसरिया लड्डू।'},
+ {id:'nmix',name:'नमकीन मिक्स',en:'Namkeen Mix',rate:300,tag:'',desc:'सेव, बूंदी, मूंगफली का चटपटा मिश्रण।'},
+ {id:'nnorm',name:'नमकीन (सादा)',en:'Namkeen Plain',rate:260,tag:'',desc:'हल्की सादी सेव — कम मसाला, पूरा स्वाद।'}
+];
+const WEIGHTS=[{g:250,l:'250 ग्राम',f:.25},{g:500,l:'500 ग्राम',f:.5},{g:1000,l:'1 किलो',f:1},{g:2000,l:'2 किलो',f:2},{g:3000,l:'3 किलो',f:3},{g:5000,l:'5 किलो',f:5}];
+let STORES=['मालवीय नगर','वैशाली नगर','मानसरोवर','सी-स्कीम','राजा पार्क','जगतपुरा','टोंक रोड','झोटवाड़ा','सोडाला','बनी पार्क','सांगानेर','अजमेर रोड','सीकर रोड','प्रताप नगर'].map((n,i)=>({id:i+1,name:n,addr:'मुख्य बाज़ार, '+n,time:'सुबह 8 – रात 10'}));
+let INVENTORY={};
+/* मिठाई तभी दिखे जब किसी एक स्टोर पर भी ON हो (एडमिन इन्वेंटरी से) */
+function sweetOn(id){
+ const keys=Object.keys(INVENTORY);
+ if(!keys.length)return true; /* इन्वेंटरी सेट नहीं तो सब दिखें */
+ return keys.some(k=>INVENTORY[k]&&INVENTORY[k][id]&&INVENTORY[k][id].on&&INVENTORY[k][id].qty>0);
+}
+function storeAvail(sid){
+ const inv=INVENTORY[sid];if(!inv)return SWEETS.length;
+ return SWEETS.filter(s=>inv[s.id]&&inv[s.id].on&&inv[s.id].qty>0).length;
+}
+const STATUS=[{l:'प्रीबुक + भुगतान',c:'s0'},{l:'तैयार हो रही है',c:'s1'},{l:'तैयार है',c:'s2'},{l:'डिलीवर',c:'s3'}];
+const GST=0.05,DELFEE=49;
+const PINMAP={'3020':['जयपुर','राजस्थान'],'3021':['जयपुर','राजस्थान'],'3030':['जयपुर (ग्रामीण)','राजस्थान'],'3031':['जयपुर (ग्रामीण)','राजस्थान'],'3050':['अजमेर','राजस्थान'],'3110':['भीलवाड़ा','राजस्थान'],'3130':['उदयपुर','राजस्थान'],'3240':['कोटा','राजस्थान'],'3340':['बीकानेर','राजस्थान'],'3420':['जोधपुर','राजस्थान'],'3010':['अलवर','राजस्थान'],'3220':['भरतपुर','राजस्थान'],'1100':['नई दिल्ली','दिल्ली'],'1210':['गुरुग्राम','हरियाणा'],'2013':['गौतम बुद्ध नगर','उत्तर प्रदेश'],'2260':['लखनऊ','उत्तर प्रदेश'],'2210':['वाराणसी','उत्तर प्रदेश'],'2080':['कानपुर','उत्तर प्रदेश'],'4000':['मुंबई','महाराष्ट्र'],'4110':['पुणे','महाराष्ट्र'],'4400':['नागपुर','महाराष्ट्र'],'3800':['अहमदाबाद','गुजरात'],'3900':['वडोदरा','गुजरात'],'3950':['सूरत','गुजरात'],'5600':['बेंगलुरु','कर्नाटक'],'5000':['हैदराबाद','तेलंगाना'],'6000':['चेन्नई','तमिलनाडु'],'7000':['कोलकाता','पश्चिम बंगाल'],'4620':['भोपाल','मध्य प्रदेश'],'4520':['इंदौर','मध्य प्रदेश'],'8000':['पटना','बिहार'],'1600':['चंडीगढ़','चंडीगढ़'],'1410':['लुधियाना','पंजाब'],'2480':['देहरादून','उत्तराखंड'],'7810':['गुवाहाटी','असम'],'7510':['भुवनेश्वर','ओडिशा'],'4920':['रायपुर','छत्तीसगढ़'],'8310':['रांची','झारखंड'],'6820':['कोच्चि','केरल'],'6950':['तिरुवनंतपुरम','केरल']};
+const STATE1={'1':'दिल्ली/हरियाणा/पंजाब','2':'उत्तर प्रदेश/उत्तराखंड','3':'राजस्थान/गुजरात','4':'महाराष्ट्र/म.प्र./छ.ग.','5':'कर्नाटक/तेलंगाना/आं.प्र.','6':'तमिलनाडु/केरल','7':'प.बंगाल/ओडिशा/पूर्वोत्तर','8':'बिहार/झारखंड'};
+
+/* ============ STATE ============ */
+let users=[],bookings=[],cart=[],session=null,mSweet=null,mWt=2,mQty=1,ckStore=null,dMode=0,curOTP=null,otpMob='',storageOK=true,showPass=false,payMethod=0,scIndex=-1,barHidden=false;
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+
+async function sGet(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+async function sSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){storageOK=false;}}
+async function loadDB(){
+ users=(await sGet('sb_users'))||[];bookings=(await sGet('sb_bookings'))||[];
+ const st=await sGet('sb_stores');if(st&&st.length){STORES=st;}
+ INVENTORY=(await sGet('sb_inventory'))||{};
+ renderGrid();
+}
+/* admin ke badlav turant dikhein (same browser, dusra tab) */
+window.addEventListener('storage',e=>{if(['sb_stores','sb_inventory','sb_bookings'].includes(e.key)){loadDB().then(()=>{if(document.getElementById('view-dash').classList.contains('on')&&session)renderDash();});}});
+
+/* ============ NAV ============ */
+function go(v){
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+ document.getElementById('view-'+v).classList.add('on');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ const nb=document.getElementById('nav-'+v);if(nb)nb.classList.add('active');
+ if(v==='cart')renderCart();
+ if(v==='dash')renderDash();
+ if(v==='checkout')renderCheckout();
+ updBar();
+ window.scrollTo({top:0});
+}
+function goHome(){ if(session){go('dash');}else{go('landing');} }
+function logout(){session=null;cart=[];showPass=false;barHidden=false;updBadge();document.getElementById('mainNav').classList.add('hide');go('landing');}
+function enterApp(){
+ document.getElementById('mainNav').classList.remove('hide');
+ document.getElementById('benef').classList.toggle('hide',session.type!=='mitr');
+ if(session.type==='mitr'){go('dash');}else{go('shop');}
+ toast('🙏 स्वागत है',esc(session.name||session.mobile)+' जी!');
+}
+
+/* ============ PIN LOOKUP ============ */
+let pinTimer=null;
+function pinLookup(){
+ const pin=document.getElementById('rPin').value.trim();
+ const dEl=document.getElementById('rDist'),sEl=document.getElementById('rState');
+ if(pin.length<6){dEl.value='';sEl.value='';return;}
+ const m=PINMAP[pin.slice(0,4)];
+ if(m){dEl.value=m[0];sEl.value=m[1];dEl.setAttribute('readonly','');sEl.setAttribute('readonly','');}
+ else{dEl.value='';sEl.value=STATE1[pin[0]]||'';dEl.removeAttribute('readonly');dEl.placeholder='ज़िला लिखें';sEl.removeAttribute('readonly');}
+ clearTimeout(pinTimer);
+ pinTimer=setTimeout(async()=>{
+  try{const r=await fetch('https://api.postalpincode.in/pincode/'+pin);const j=await r.json();
+   if(j&&j[0]&&j[0].Status==='Success'&&j[0].PostOffice&&j[0].PostOffice[0]){dEl.value=j[0].PostOffice[0].District;sEl.value=j[0].PostOffice[0].State;}
+  }catch(e){}
+ },400);
+}
+
+/* ============ MITR ============ */
+function genPass(){const c='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let p='';for(let i=0;i<6;i++)p+=c[Math.floor(Math.random()*c.length)];return p;}
+async function registerMitr(){
+ const mob=document.getElementById('rMob').value.trim();
+ const name=document.getElementById('rName').value.trim();
+ const pin=document.getElementById('rPin').value.trim();
+ const email=document.getElementById('rEmail').value.trim();
+ if(!/^\d{10}$/.test(mob)){toast('⚠️','सही 10 अंकों का मोबाइल नंबर डालें।');return;}
+ if(!name){toast('⚠️','नाम अनिवार्य है।');return;}
+ if(!/^\d{6}$/.test(pin)){toast('⚠️','सही 6 अंकों का पिन कोड डालें।');return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('⚠️','सही ईमेल डालें।');return;}
+ if(users.find(u=>u.mobile===mob)){toast('⚠️ पहले से रजिस्टर्ड','यह नंबर पहले से मित्र है — लॉगिन करें।');go('mitrLogin');document.getElementById('lMob').value=mob;return;}
+ const pass=genPass();
+ users.push({mobile:mob,name,pin,district:document.getElementById('rDist').value,state:document.getElementById('rState').value,addr:document.getElementById('rAddr').value.trim(),prant:document.getElementById('rPrant').value.trim(),email,pass,ts:new Date().toLocaleString('hi-IN')});
+ await sSet('sb_users',users);
+ showPop(`<div class="big">🙏</div><h3>सहकार मित्र बनने के लिए आपका धन्यवाद!</h3><p>पासवर्ड के लिए कृपया मोबाइल पर text message देखें।</p>`);
+ setTimeout(()=>toast('📱 SMS','sms',`${mob} पर: "नमस्ते ${esc(name)} जी! पंजीकरण सफल। आपका पासवर्ड: ${pass}"`),900);
+ ['rMob','rName','rPin','rDist','rState','rAddr','rPrant','rEmail'].forEach(i=>document.getElementById(i).value='');
+ setTimeout(()=>{closePop();go('mitrLogin');document.getElementById('lMob').value=mob;},5000);
+}
+async function loginMitr(){
+ const mob=document.getElementById('lMob').value.trim(),pass=document.getElementById('lPass').value;
+ const u=users.find(x=>x.mobile===mob);
+ if(!u){toast('⚠️','यह नंबर रजिस्टर्ड नहीं — पहले "सहकार मित्र बनें"।');return;}
+ if(u.pass!==pass){toast('⚠️ गलत पासवर्ड','SMS वाला पासवर्ड देखें।');return;}
+ session={type:'mitr',mobile:mob,name:u.name};
+ document.getElementById('lPass').value='';
+ enterApp();
+}
+function forgotPass(){
+ const mob=document.getElementById('lMob').value.trim();
+ const u=users.find(x=>x.mobile===mob);
+ if(!u){toast('⚠️','पहले रजिस्टर्ड मोबाइल नंबर डालें।');return;}
+ toast('📱 SMS','sms',`${mob} पर: "आपका पासवर्ड: ${u.pass}"`);
+}
+async function changePass(){
+ const p1=document.getElementById('np1').value,p2=document.getElementById('np2').value;
+ if(p1.length<4){toast('⚠️','पासवर्ड कम से कम 4 अक्षर का हो।');return;}
+ if(p1!==p2){toast('⚠️','दोनों पासवर्ड एक जैसे नहीं।');return;}
+ const u=users.find(x=>x.mobile===session.mobile);u.pass=p1;
+ await sSet('sb_users',users);
+ document.getElementById('np1').value='';document.getElementById('np2').value='';
+ toast('✅','पासवर्ड बदल गया।');
+}
+
+/* ============ OTP ============ */
+function sendOTP(){
+ const mob=document.getElementById('oMob').value.trim();
+ if(!/^\d{10}$/.test(mob)){toast('⚠️','सही 10 अंकों का नंबर डालें।');return;}
+ curOTP=(''+Math.floor(1000+Math.random()*9000));otpMob=mob;
+ document.getElementById('otpStep').classList.remove('hide');
+ document.getElementById('sendOtpBtn').textContent='OTP दोबारा भेजें';
+ toast('📱 SMS','sms',`${mob} पर: "सहकारी भंडार OTP: ${curOTP}"`);
+}
+function verifyOTP(){
+ if(document.getElementById('oCode').value.trim()!==curOTP||document.getElementById('oMob').value.trim()!==otpMob){toast('⚠️ गलत OTP','SMS में आया OTP देखें।');return;}
+ session={type:'self',mobile:otpMob,name:''};
+ document.getElementById('oCode').value='';curOTP=null;
+ enterApp();
+}
+
+/* ============ CATALOG ============ */
+function renderGrid(){
+ document.getElementById('grid').innerHTML=SWEETS.filter(s=>sweetOn(s.id)).map(s=>`
+  <div class="card" onclick="openModal('${s.id}')">
+    <div class="pic">${s.tag?`<span class="tag">${s.tag}</span>`:''}${svgFor(s.id)}</div>
+    <h3>${s.name}</h3><div class="desc">${s.desc}</div>
+    <div class="price">${inr(s.rate)} / किलो से</div>
+    <button class="add" onclick="event.stopPropagation();openModal('${s.id}')">चुनें</button>
+  </div>`).join('');
+}
+function openModal(id){
+ mSweet=SWEETS.find(s=>s.id===id);mWt=2;mQty=1;
+ document.getElementById('mPic').innerHTML=svgFor(id);
+ document.getElementById('mName').textContent=mSweet.name+' ('+mSweet.en+')';
+ document.getElementById('mDesc').textContent=mSweet.desc;
+ document.getElementById('mRate').textContent='दर: '+inr(mSweet.rate)+' प्रति किलो';
+ renderWts();updModal();
+ document.getElementById('pmOverlay').classList.add('on');
+}
+function renderWts(){document.getElementById('mWts').innerHTML=WEIGHTS.map((w,i)=>`<button class="wt ${i===mWt?'sel':''}" onclick="mWt=${i};renderWts();updModal()">${w.l}</button>`).join('');}
+function chQty(d){mQty=Math.max(1,Math.min(20,mQty+d));updModal();}
+function updModal(){document.getElementById('mQty').textContent=mQty;document.getElementById('mTotal').textContent=inr(Math.round(mSweet.rate*WEIGHTS[mWt].f)*mQty);}
+function closeModal(){document.getElementById('pmOverlay').classList.remove('on');}
+function addToCart(){
+ const w=WEIGHTS[mWt],key=mSweet.id+'-'+w.g,ex=cart.find(c=>c.key===key);
+ if(ex)ex.qty=Math.min(20,ex.qty+mQty);
+ else cart.push({key,sid:mSweet.id,name:mSweet.name,wt:w.l,unit:Math.round(mSweet.rate*w.f),qty:mQty});
+ closeModal();updBadge();barHidden=false;updBar();
+ toast('🧺',mSweet.name+' ('+w.l+') जोड़ दी गई।');
+}
+function updBadge(){document.getElementById('cartBadge').textContent=cart.reduce((a,c)=>a+c.qty,0);}
+const cartTotal=()=>cart.reduce((a,c)=>a+c.unit*c.qty,0);
+
+/* sticky bar */
+function updBar(){
+ const onShop=document.getElementById('view-shop').classList.contains('on');
+ const bar=document.getElementById('cartBar');
+ if(onShop&&cart.length&&!barHidden){
+  document.getElementById('cbCount').textContent=cart.reduce((a,c)=>a+c.qty,0);
+  document.getElementById('cbAmt').textContent=inr(cartTotal());
+  bar.classList.add('on');
+ }else bar.classList.remove('on');
+}
+function hideBar(){barHidden=true;updBar();}
+
+/* ============ CART ============ */
+function renderCart(){
+ const box=document.getElementById('cartBox');
+ if(!cart.length){box.innerHTML=`<div class="empty"><div class="big">🧺</div>टोकरी खाली है।<br><br><button class="btn n" onclick="go('shop')">मिठाइयाँ देखें</button></div>`;return;}
+ box.innerHTML=cart.map((c,i)=>`
+  <div class="citem"><div class="cpic">${svgFor(c.sid)}</div>
+   <div class="info"><b>${c.name}</b> — ${c.wt} × ${c.qty}<br><small style="color:var(--muted)">${inr(c.unit)} प्रति पैकेट</small></div>
+   <b>${inr(c.unit*c.qty)}</b>
+   <button class="rm" onclick="cart.splice(${i},1);updBadge();renderCart();updBar()">🗑️</button></div>`).join('')+
+  `<div class="totline"><span>कुल राशि</span><span>${inr(cartTotal())}</span></div>
+   <div style="display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap">
+     <button class="btn o" onclick="go('shop')">← और मिठाई जोड़ें</button>
+     <button class="btn g" style="font-size:1rem;padding:12px 24px" onclick="go('checkout')">आगे बढ़ें →</button>
+   </div>`;
+}
+
+/* ============ CHECKOUT ============ */
+function setDM(m){
+ dMode=m;
+ document.getElementById('dm0').classList.toggle('sel',m===0);
+ document.getElementById('dm1').classList.toggle('sel',m===1);
+ document.getElementById('storeSec').classList.toggle('hide',m===1);
+ document.getElementById('addrSec').classList.toggle('hide',m===0);
+ document.getElementById('dateLbl').textContent=m===0?'पिकअप की तारीख़':'डिलीवरी की तारीख़';
+ updCkTotal();
+}
+function grandTotal(){const sub=cartTotal();return Math.round(sub*(1+GST))+(dMode===1?DELFEE:0);}
+function updCkTotal(){document.getElementById('ckTotal').textContent=inr(grandTotal())+' (GST'+(dMode===1?' + डिलीवरी':'')+' सहित)';}
+function renderCheckout(){
+ if(!cart.length){go('cart');return;}
+ updCkTotal();
+ const fd=document.getElementById('fDate');
+ const today=new Date().toISOString().slice(0,10);
+ fd.min=today;
+ if(!fd.value||fd.value<today){const d=new Date();d.setDate(d.getDate()+1);fd.value=d.toISOString().slice(0,10);}
+ const html=STORES.map(s=>`<div class="store ${ckStore===s.id?'sel':''}" onclick="ckStore=${s.id};renderCheckout()"><b>${esc(s.name)}</b>${esc(s.addr)}<br><small>🕗 ${esc(s.time)} · 🍬 ${storeAvail(s.id)} उपलब्ध</small></div>`).join('');
+ document.getElementById('pickStores').innerHTML=html;
+ document.getElementById('pickStores2').innerHTML=html;
+}
+
+/* ============ PAYMENT (demo gateway) ============ */
+function unavailableAt(sid){
+ const inv=INVENTORY[sid];if(!inv)return[];
+ const need={};cart.forEach(c=>{const g=+String(c.key).split('-')[1]||0;need[c.sid]=(need[c.sid]||0)+g*c.qty/1000;});
+ const out=[];
+ Object.keys(need).forEach(id=>{const it=inv[id];const sw=SWEETS.find(x=>x.id===id);if(!sw)return;
+  if(!it||!it.on)out.push(sw.name+' — इस स्टोर पर उपलब्ध नहीं');
+  else if(it.qty<need[id])out.push(sw.name+` — सिर्फ ${it.qty} किलो स्टॉक (चाहिए ${need[id]} किलो)`);});
+ return out;
+}
+function openPay(){
+ if(!ckStore){toast('⚠️','कृपया स्टोर चुनें।');return;}
+ const un=unavailableAt(ckStore);
+ if(un.length){toast('⚠️ स्टॉक समस्या',un.join('<br>')+'<br>दूसरा स्टोर चुनें या टोकरी बदलें।');return;}
+ if(dMode===1&&document.getElementById('dAddr').value.trim().length<10){toast('⚠️','पूरा डिलीवरी पता लिखें।');return;}
+ if(session.type==='mitr'){
+   const bn=document.getElementById('bName').value.trim(),bm=document.getElementById('bMob').value.trim();
+   if(!bn||!/^\d{10}$/.test(bm)){toast('⚠️ लाभार्थी ज़रूरी','सहकार मित्र दूसरों के लिए बुक करते हैं — लाभार्थी का नाम और मोबाइल भरें।');return;}
+ }
+ payMethod=0;renderPay(false);
+ document.getElementById('payOverlay').classList.add('on');
+}
+function renderPay(processing){
+ const amt=grandTotal();
+ const el=document.getElementById('payBody');
+ if(processing){el.innerHTML=`<div class="popcard"><div class="spinner"></div><h3>भुगतान हो रहा है…</h3><p>कृपया प्रतीक्षा करें (डेमो गेटवे)</p></div>`;return;}
+ el.innerHTML=`
+  <h3 style="color:var(--navy)">💳 भुगतान करें</h3>
+  <p class="hint">डेमो पेमेंट गेटवे — असली पैसा नहीं कटेगा</p>
+  <div class="paytabs">
+    <div class="paytab ${payMethod===0?'sel':''}" onclick="payMethod=0;renderPay(false)">📲 UPI</div>
+    <div class="paytab ${payMethod===1?'sel':''}" onclick="payMethod=1;renderPay(false)">💳 कार्ड</div>
+  </div>
+  ${payMethod===0
+   ?`<label>UPI ID</label><input id="upiId" placeholder="naam@upi" autocomplete="off">`
+   :`<label>कार्ड नंबर</label><input id="cardNo" maxlength="19" inputmode="numeric" placeholder="XXXX XXXX XXXX XXXX" autocomplete="off">
+     <div class="row2"><div><label>Expiry</label><input placeholder="MM/YY" maxlength="5"></div><div><label>CVV</label><input type="password" maxlength="3" inputmode="numeric"></div></div>`}
+  <button class="btn g full" onclick="doPay()">🔒 ${inr(amt)} का भुगतान करें</button>`;
+}
+function closePay(){document.getElementById('payOverlay').classList.remove('on');}
+function doPay(){
+ if(payMethod===0){const u=(document.getElementById('upiId').value||'').trim();if(!u.includes('@')){toast('⚠️','सही UPI ID डालें (जैसे naam@upi)।');return;}}
+ else{const c=(document.getElementById('cardNo').value||'').replace(/\s/g,'');if(c.length<12){toast('⚠️','सही कार्ड नंबर डालें।');return;}}
+ renderPay(true);
+ setTimeout(()=>{
+   const payId='PAY'+Math.floor(100000+Math.random()*899999);
+   closePay();
+   placeBooking(payId);
+ },1600);
+}
+
+/* ============ BOOKING ============ */
+async function placeBooking(payId){
+ const u=users.find(x=>x.mobile===session.mobile);
+ const sub=cartTotal(),gst=Math.round(sub*GST),fee=dMode===1?DELFEE:0;
+ const bn=session.type==='mitr'?document.getElementById('bName').value.trim():'';
+ const bm=session.type==='mitr'?document.getElementById('bMob').value.trim():'';
+ const b={id:'SB'+Date.now().toString().slice(-6),ts:new Date().toLocaleString('hi-IN'),
+  account:session.mobile,accName:session.name||(u?u.name:'')||'ग्राहक',accType:session.type,
+  email:u?u.email:'',benef:bn,benefMob:bm,
+  mode:dMode,addr:dMode===1?document.getElementById('dAddr').value.trim():'',
+  storeId:ckStore,store:STORES.find(s=>s.id===ckStore).name,
+  date:document.getElementById('fDate').value,
+  items:JSON.parse(JSON.stringify(cart)),sub,gst,fee,total:sub+gst+fee,
+  payId,status:0};
+ bookings.unshift(b);await sSet('sb_bookings',bookings);
+ /* stock auto-decrement */
+ const invd=INVENTORY[b.storeId];
+ if(invd){b.items.forEach(c=>{const g=+String(c.key).split('-')[1]||0;const it=invd[c.sid];
+   if(it)it.qty=Math.max(0,Math.round((it.qty-g*c.qty/1000)*100)/100);});
+  await sSet('sb_inventory',INVENTORY);}
+ cart=[];ckStore=null;updBadge();updBar();
+ if(session.type==='mitr'){document.getElementById('bName').value='';document.getElementById('bMob').value='';}
+ document.getElementById('dAddr').value='';setDM(0);
+ showPop(`<div class="big">✅</div><h3>भुगतान सफल — प्रीबुकिंग पक्की!</h3><p>बुकिंग ID: <b>${b.id}</b> · भुगतान ID: <b>${b.payId}</b><br>${b.mode===1?'🏠 होम डिलीवरी':'🏬 '+esc(b.store)+' से पिकअप'}${b.benef?'<br>लाभार्थी: '+esc(b.benef):''}<br><br>रसीद डैशबोर्ड में उपलब्ध है।</p>`);
+ toast('📱 SMS','sms',`${b.benefMob||b.account} पर: "प्रीबुकिंग ${b.id} कन्फ़र्म। भुगतान ${inr(b.total)} प्राप्त।"`);
+ if(b.email)setTimeout(()=>toast('📩 Email',`${esc(b.email)} पर प्रीबुक रसीद भेजी गई।`),800);
+ setTimeout(()=>{closePop();go('dash');},3200);
+}
+
+/* ============ DASHBOARD ============ */
+function renderDash(){
+ const isMitr=session.type==='mitr';
+ const mine=bookings.filter(b=>b.account===session.mobile);
+ const u=users.find(x=>x.mobile===session.mobile);
+ document.getElementById('dashTitle').textContent=esc(session.name||'मेरा')+' — डैशबोर्ड';
+ document.getElementById('dashSub').textContent=isMitr?`सहकार मित्र · ${u?u.district+', '+u.state:''} · ${session.mobile}`:`स्वयं बुकिंग · ${session.mobile}`;
+ document.getElementById('dashTiles').innerHTML=`
+  <div class="tile" onclick="go('shop')"><span class="ic">🍬</span><b>मिठाई बुक करें</b><small>${isMitr?'किसी और के लिए नई प्रीबुकिंग':'नई प्रीबुकिंग करें'}</small></div>
+  <div class="tile" onclick="document.getElementById('historyList').scrollIntoView({behavior:'smooth'})"><span class="ic">📜</span><b>बुक की गई मिठाई देखें</b><small>स्टेटस, स्टोर बदलें, रसीद/इनवॉइस</small></div>`;
+ const totAmt=mine.reduce((a,b)=>a+b.total,0);
+ const totPk=mine.reduce((a,b)=>a+b.items.reduce((x,c)=>x+c.qty,0),0);
+ document.getElementById('dashStats').innerHTML=`
+  <div class="stat"><b>${mine.length}</b><span>कुल प्रीबुकिंग</span></div>
+  <div class="stat"><b>${totPk}</b><span>कुल पैकेट</span></div>
+  <div class="stat"><b>${inr(totAmt)}</b><span>कुल राशि</span></div>
+  <div class="stat"><b>${mine.filter(b=>b.status===3).length}</b><span>डिलीवर</span></div>`;
+ const pt=document.getElementById('passToggle');
+ if(isMitr){pt.innerHTML=`<button class="linkish" onclick="showPass=!showPass;renderDash()">${showPass?'बंद करें':'🔒 पासवर्ड बदलें'}</button>`;
+  document.getElementById('passBox').classList.toggle('hide',!showPass);}
+ else{pt.innerHTML='';document.getElementById('passBox').classList.add('hide');}
+ const el=document.getElementById('historyList');
+ if(!mine.length){el.innerHTML=`<div class="box empty" style="max-width:none"><div class="big">📜</div>अभी कोई प्रीबुकिंग नहीं।</div>`;return;}
+ el.innerHTML=mine.map(b=>{
+  const gi=bookings.indexOf(b),st=STATUS[b.status];
+  return `<div class="booking">
+   <div class="bhead"><span class="bid">🧾 ${b.id} · ${b.mode===1?'🏠 होम डिलीवरी ('+esc(b.store)+')':'🏬 '+esc(b.store)}</span><span class="status ${st.c}">${st.l}</span></div>
+   <div class="bbody">
+    ${b.benef?`<b>लाभार्थी:</b> ${esc(b.benef)}${b.benefMob?' ('+esc(b.benefMob)+')':''}<br>`:''}
+    ${b.mode===1?`<b>पता:</b> ${esc(b.addr)}<br>`:''}
+    ${b.items.map(c=>`• ${c.name} — ${c.wt} × ${c.qty}`).join('<br>')}
+    <br><small style="color:var(--muted)">बुक: ${b.ts} · ${b.mode===1?'डिलीवरी':'पिकअप'}: ${b.date} · भुगतान: ${b.payId} · कुल <b>${inr(b.total)}</b></small>
+    <div class="bact">
+      <button class="btn o" onclick="showDoc(${gi},'receipt')">🧾 रसीद</button>
+      ${b.status===3?`<button class="btn k" onclick="showDoc(${gi},'invoice')">📄 इनवॉइस</button>`:''}
+      ${b.status<2&&b.mode===0?`<button class="btn o" onclick="openSC(${gi})">🔁 स्टोर बदलें</button>`:''}
+      ${b.status<3?`<button class="btn n" onclick="adv(${gi})">⏩ अगला स्टेटस (डेमो)</button>`:''}
+    </div>
+   </div></div>`;
+ }).join('');
+}
+
+/* store change */
+function openSC(i){
+ scIndex=i;const b=bookings[i];
+ document.getElementById('scStores').innerHTML=STORES.map(s=>`<div class="store ${b.storeId===s.id?'sel':''}" onclick="doSC(${s.id})"><b>${s.name}</b>${s.addr}</div>`).join('');
+ document.getElementById('scOverlay').classList.add('on');
+}
+async function doSC(sid){
+ const b=bookings[scIndex];
+ b.storeId=sid;b.store=STORES.find(s=>s.id===sid).name;
+ await sSet('sb_bookings',bookings);
+ document.getElementById('scOverlay').classList.remove('on');
+ renderDash();
+ toast('🔁 स्टोर बदला',`${b.id} अब ${esc(b.store)} स्टोर से मिलेगी।`);
+ toast('📱 SMS','sms',`${b.benefMob||b.account} पर: "बुकिंग ${b.id} का पिकअप स्टोर अब: ${esc(b.store)}"`);
+}
+
+/* status advance — delivery par invoice auto-generate + email */
+async function adv(i){
+ const b=bookings[i];if(b.status>=3)return;
+ b.status++;await sSet('sb_bookings',bookings);renderDash();
+ const to=b.benefMob||b.account;
+ if(b.status===2){toast('📱 SMS','sms',`${to} पर: "मिठाई (${b.id}) तैयार है! ${b.mode===1?'जल्द डिलीवर होगी।':esc(b.store)+' स्टोर से collect करें।'}"`);
+  if(b.email)setTimeout(()=>toast('📩 Email',`${esc(b.email)} पर 'तैयार है' सूचना।`),700);}
+ if(b.status===3){
+  b.invId='INV'+b.id.slice(2);await sSet('sb_bookings',bookings);
+  toast('📱 SMS','sms',`${to} पर: "ऑर्डर ${b.id} डिलीवर — धन्यवाद!"`);
+  setTimeout(()=>toast('📩 Email',`स्टोर से इनवॉइस ${b.invId} अपने-आप बना और ${esc(b.email||b.account+'@sms')} पर भेज दिया गया।`),700);
+  renderDash();
+ }
+}
+
+/* ============ DOCS ============ */
+function showDoc(i,type){
+ const b=bookings[i],isInv=type==='invoice';
+ document.getElementById('docBox').innerHTML=`
+  <div class="doc-h">
+   <div><h3>सहकारी भंडार</h3><small>${esc(b.store)}, जयपुर${isInv?' · GSTIN: 08XXXXX1234X1Z5':''}</small></div>
+   <div style="text-align:right"><b>${isInv?'इनवॉइस: '+(b.invId||'INV'+b.id.slice(2)):'प्रीबुक रसीद: '+b.id}</b><br><small>${b.ts}</small></div>
+  </div>
+  <p><b>खाताधारक:</b> ${esc(b.accName)} (${esc(b.account)})${b.accType==='mitr'?' · सहकार मित्र':''}
+  ${b.benef?`<br><b>लाभार्थी:</b> ${esc(b.benef)}${b.benefMob?' ('+esc(b.benefMob)+')':''}`:''}
+  <br><b>${b.mode===1?'डिलीवरी पता':'पिकअप स्टोर'}:</b> ${b.mode===1?esc(b.addr):esc(b.store)} · <b>तारीख़:</b> ${b.date}
+  <br><b>भुगतान ID:</b> ${b.payId} ✅</p>
+  <table>
+   <tr><th>मिठाई</th><th>मात्रा</th><th class="r">पैकेट</th><th class="r">दर</th><th class="r">राशि</th></tr>
+   ${b.items.map(c=>`<tr><td>${c.name}</td><td>${c.wt}</td><td class="r">${c.qty}</td><td class="r">${inr(c.unit)}</td><td class="r">${inr(c.unit*c.qty)}</td></tr>`).join('')}
+   <tr><td colspan="4" class="r">उप-योग</td><td class="r">${inr(b.sub)}</td></tr>
+   <tr><td colspan="4" class="r">GST (5%)</td><td class="r">${inr(b.gst)}</td></tr>
+   ${b.fee?`<tr><td colspan="4" class="r">होम डिलीवरी शुल्क</td><td class="r">${inr(b.fee)}</td></tr>`:''}
+  </table>
+  <p class="doc-tot">कुल भुगतान: ${inr(b.total)} (प्राप्त ✅)</p>
+  <p style="margin-top:14px">${isInv?'<span class="stamp">डिलीवर ✔</span>':'<span class="stamp" style="border-color:var(--kesari);color:var(--kesari)">प्रीबुक्ड · PAID</span>'}</p>
+  <p style="text-align:center;color:var(--muted);margin-top:12px">🙏 सहकार से समृद्धि</p>`;
+ go('doc');
+}
+
+/* ============ POP/TOAST ============ */
+function showPop(html){document.getElementById('popContent').innerHTML=html;document.getElementById('popOverlay').classList.add('on');}
+function closePop(){document.getElementById('popOverlay').classList.remove('on');}
+function toast(title,a,b){
+ let cls='',msg='';if(b!==undefined){cls=a;msg=b;}else msg=a;
+ const t=document.createElement('div');t.className='toast '+cls;
+ t.innerHTML=`<b>${title}</b><br>${msg}`;
+ document.getElementById('toasts').appendChild(t);
+ setTimeout(()=>{t.style.opacity='0';t.style.transition='.4s';setTimeout(()=>t.remove(),400)},6000);
+}
+
+/* ============ INIT ============ */
+(async()=>{
+ renderGrid();await loadDB();
+ setTimeout(()=>{const s=document.getElementById('splash');s.classList.add('bye');setTimeout(()=>s.remove(),700);},2100);
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>

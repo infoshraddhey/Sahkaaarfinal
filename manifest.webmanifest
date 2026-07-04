@@ -1,0 +1,17 @@
+{
+  "name": "सहकारी भंडार — मिठाई प्रीबुकिंग",
+  "short_name": "सहकारी भंडार",
+  "description": "मिठाई पहले बुक करें, तैयार होते ही स्टोर से लें या होम डिलीवरी पाएँ।",
+  "lang": "hi",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FDF6E9",
+  "theme_color": "#1F3A6E",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
